@@ -370,7 +370,8 @@ class CartController
                     'name' => $item->name,
                     'price' => $item->price,
                     'quantity' => $item->quantity,
-                    'image' => $product?->base_image_url,
+                    'image' => $product?->base_image_url
+                        ?: $parentProduct?->base_image_url,
                     'attributes' => $attributes,
                 ];
             }),
