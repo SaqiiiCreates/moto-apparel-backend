@@ -228,7 +228,89 @@ return [
                 'default' => '#',
             ],
         ],
-    ],[
+    ], [
+        'key'    => 'general.content.collection_support',
+        'name'   => 'Collection Support Section',
+        'info'   => 'Manage support content, links and visibility across collection pages.',
+        'sort'   => 4,
+        'fields' => [
+            [
+                'name'    => 'enabled',
+                'title'   => 'Enable Collection Support Section',
+                'type'    => 'boolean',
+                'default' => false,
+            ],
+            [
+                'name'       => 'eyebrow',
+                'title'      => 'Eyebrow',
+                'type'       => 'text',
+                'validation' => 'max:255',
+            ],
+            [
+                'name'       => 'heading',
+                'title'      => 'Heading',
+                'type'       => 'text',
+                'validation' => 'max:255',
+            ],
+            [
+                'name'       => 'description',
+                'title'      => 'Description',
+                'type'       => 'textarea',
+                'validation' => 'max:2000',
+            ],
+            [
+                'name'       => 'display_mode',
+                'title'      => 'Display On',
+                'type'       => 'select',
+                'default'    => 'all',
+                'validation' => 'required',
+                'options'    => [
+                    [
+                        'title' => 'All Collection Pages',
+                        'value' => 'all',
+                    ],
+                    [
+                        'title' => 'Selected Collection Pages',
+                        'value' => 'selected',
+                    ],
+                ],
+            ],
+            [
+                'name'    => 'collection_ids',
+                'title'   => 'Select Collections',
+                'type'    => 'blade',
+                'path'    => 'admin::configuration.custom-views.support-collections',
+                'default' => '[]',
+            ],
+            [
+                'name'    => 'links',
+                'title'   => 'Support Links',
+                'type'    => 'blade',
+                'path'    => 'admin::configuration.custom-views.collection-support-links',
+                'default' => '[]',
+            ],
+        ],
+    ], [
+        'key'    => 'general.content.customer_support_cards',
+        'name'   => 'Customer Support Cards',
+        'info'   => 'Manage customer support cards displayed on the homepage.',
+        'sort'   => 5,
+        'fields' => [
+            [
+                'name'    => 'enabled',
+                'title'   => 'Enable Customer Support Cards',
+                'type'    => 'boolean',
+                'default' => false,
+            ],
+            [
+                'name'    => 'cards',
+                'title'   => 'Support Cards',
+                'type'    => 'blade',
+                'path'    => 'admin::configuration.custom-views.customer-support-cards',
+                'default' => '[]',
+            ],
+        ],
+    ], [
         'key'    => 'general.content.speculation_rules',
         'name'   => 'admin::app.configuration.index.general.content.speculation-rules.title',
         'info'   => 'admin::app.configuration.index.general.content.speculation-rules.info',

@@ -46,6 +46,28 @@
             </div>
         </div>
 
+        <!-- Configuration Validation Alert -->
+        @if ($errors->any())
+            <div
+                role="alert"
+                class="mt-4 rounded-md border border-red-300 bg-red-50 p-4 dark:border-red-800 dark:bg-red-950"
+            >
+                <div class="flex items-start gap-3">
+                    <span class="icon-error text-2xl text-red-600 dark:text-red-400"></span>
+
+                    <div>
+                        <p class="font-semibold text-red-700 dark:text-red-400">
+                            Unable to save configuration.
+                        </p>
+
+                        <p class="mt-1 text-sm text-red-600 dark:text-red-300">
+                            Please review the highlighted fields and correct the errors before saving again.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        @endif
+        
         <div class="mt-7 flex items-center justify-between gap-4 max-md:flex-wrap">
             <div class="flex items-center gap-x-1">
                 <!-- Channel Switcher -->
