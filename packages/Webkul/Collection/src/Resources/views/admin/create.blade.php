@@ -175,5 +175,9 @@
             </div>
 
         </div>
+
+        {{-- Shop Page Settings --}}
+        @include('collection::admin.shop-page-settings')
+
     </form>
 </x-admin::layouts>

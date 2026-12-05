@@ -86,6 +86,8 @@ class CollectionController extends Controller
                     ? asset('storage/' . $collection->banner_image)
                     : null,
 
+                'shop_page_settings' => $collection->shop_page_settings,
+
                 'tabs' => $collection->tabs->map(function ($tab) {
                     $categoryIds = $tab->categories->pluck('id');
 

@@ -12,6 +12,41 @@ class CollectionController extends Controller
 {
     public function __construct(protected CollectionRepository $collectionRepository) {}
 
+    protected function shopPageValidationRules(): array
+    {
+        return [
+            'shop_page_settings' => 'sometimes|array:hero,catalogue',
+
+            // Hero Section
+            'shop_page_settings.hero' => 'nullable|array:breadcrumb_label,eyebrow,heading,highlighted_heading,description,image_alt,button_text,button_url',
+
+            'shop_page_settings.hero.breadcrumb_label' => 'nullable|string|max:100',
+            'shop_page_settings.hero.eyebrow' => 'nullable|string|max:255',
+            'shop_page_settings.hero.heading' => 'nullable|string|max:255',
+            'shop_page_settings.hero.highlighted_heading' => 'nullable|string|max:255',
+            'shop_page_settings.hero.description' => 'nullable|string|max:2000',
+            'shop_page_settings.hero.image_alt' => 'nullable|string|max:255',
+            'shop_page_settings.hero.button_text' => 'nullable|string|max:100',
+
+            'shop_page_settings.hero.button_url' => [
+                'nullable',
+                'string',
+                'max:255',
+                'regex:~\A(?:/(?![/\\\\])|#)[^\s\\\\]*\z~',
+            ],
+
+            // Catalogue Section
+            'shop_page_settings.catalogue' => 'nullable|array:eyebrow,heading,all_label,product_cta,empty_message,unavailable_price_message',
+
+            'shop_page_settings.catalogue.eyebrow' => 'nullable|string|max:255',
+            'shop_page_settings.catalogue.heading' => 'nullable|string|max:255',
+            'shop_page_settings.catalogue.all_label' => 'nullable|string|max:100',
+            'shop_page_settings.catalogue.product_cta' => 'nullable|string|max:100',
+            'shop_page_settings.catalogue.empty_message' => 'nullable|string|max:1000',
+            'shop_page_settings.catalogue.unavailable_price_message' => 'nullable|string|max:255',
+        ];
+    }
+
     public function index()
     {
         $collections = $this->collectionRepository->all();
@@ -37,6 +72,8 @@ class CollectionController extends Controller
             'banner_image'    => 'required|image|mimes:jpg,jpeg,png,webp|max:4096',
             'is_active'       => 'sometimes|boolean',
             'is_popular'      => 'sometimes|boolean',
+
+            ...$this->shopPageValidationRules(),
         ]);
 
         // Handle boolean fields
@@ -87,6 +124,8 @@ class CollectionController extends Controller
             'banner_image'    => 'nullable|image|mimes:jpg,jpeg,png,webp|max:3072',
             'is_active'       => 'sometimes|boolean',
             'is_popular'      => 'sometimes|boolean',
+
+            ...$this->shopPageValidationRules(),
         ]);        
 
         $data['name'] = $data['name'] ?? $collection->name;
