@@ -367,6 +367,9 @@ class StripeController
                     );
                 }
 
+                // Trigger Bagisto order confirmation email
+                event('checkout.order.save.after', $order);
+
                 Cart::deActivateCart();
 
                 return response()->json([

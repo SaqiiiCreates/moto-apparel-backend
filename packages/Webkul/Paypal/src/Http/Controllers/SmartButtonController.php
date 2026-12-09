@@ -322,6 +322,9 @@ class SmartButtonController extends Controller
                 $this->invoiceRepository->create($this->prepareInvoiceData($order));
             }
 
+            // Trigger Bagisto order confirmation email
+            event('checkout.order.save.after', $order);
+
             Cart::deActivateCart();
 
             session()->flash('order_id', $order->id);
