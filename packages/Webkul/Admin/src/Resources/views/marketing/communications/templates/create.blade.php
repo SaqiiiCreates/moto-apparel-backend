@@ -148,11 +148,33 @@
         {!! view_render_event('bagisto.admin.marketing.communications.templates.create.create_form_controls.after') !!}
 
         <script>
-            document.addEventListener('submit', function () {
-                if (window.tinyMCE) {
-                    window.tinyMCE.triggerSave();
+        document.addEventListener('DOMContentLoaded', function () {
+            // Wait for TinyMCE to fully initialize
+            const checkEditor = setInterval(function () {
+                if (typeof tinymce !== 'undefined' && tinymce.get('content')) {
+                    clearInterval(checkEditor);
+
+                    const editor = tinymce.get('content');
+                    const textarea = document.getElementById('content');
+
+                    // Sync on every change
+                    editor.on('change input keyup', function () {
+                        textarea.value = editor.getContent();
+                        // Force Bagisto/Vue to notice the change
+                        textarea.dispatchEvent(new Event('input', { bubbles: true }));
+                        textarea.dispatchEvent(new Event('change', { bubbles: true }));
+                    });
+
+                    // Also force sync before any form submission
+                    const form = document.querySelector('form');
+                    if (form) {
+                        form.addEventListener('submit', function () {
+                            textarea.value = editor.getContent();
+                        }, true);
+                    }
                 }
-            }, true);
+            }, 300);
+        });
         </script>
     </x-admin::form>
 

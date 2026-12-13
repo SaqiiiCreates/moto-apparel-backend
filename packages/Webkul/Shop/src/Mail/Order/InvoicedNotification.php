@@ -38,6 +38,19 @@ class InvoicedNotification extends Mailable
      */
     public function content(): Content
     {
+        $resolver = app(\App\Services\EmailTemplateResolver::class);
+
+        $customContent = $resolver->resolve('customer_order_invoiced', [
+            'invoice' => $this->invoice,
+            'order'   => $this->invoice->order,
+        ]);
+
+        if ($customContent) {
+            return new Content(
+                htmlString: $customContent,
+            );
+        }
+
         return new Content(
             view: 'shop::emails.orders.invoiced',
         );

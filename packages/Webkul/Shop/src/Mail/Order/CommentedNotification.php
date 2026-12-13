@@ -35,6 +35,19 @@ class CommentedNotification extends Mailable
      */
     public function content(): Content
     {
+        $resolver = app(\App\Services\EmailTemplateResolver::class);
+
+        $customContent = $resolver->resolve('customer_order_commented', [
+            'comment' => $this->comment,
+            'order'   => $this->comment->order,
+        ]);
+
+        if ($customContent) {
+            return new Content(
+                htmlString: $customContent,
+            );
+        }
+
         return new Content(
             view: 'shop::emails.orders.commented',
         );

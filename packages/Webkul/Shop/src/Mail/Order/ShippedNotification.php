@@ -38,6 +38,19 @@ class ShippedNotification extends Mailable
      */
     public function content(): Content
     {
+        $resolver = app(\App\Services\EmailTemplateResolver::class);
+
+        $customContent = $resolver->resolve('customer_order_shipped', [
+            'shipment' => $this->shipment,
+            'order'    => $this->shipment->order,
+        ]);
+
+        if ($customContent) {
+            return new Content(
+                htmlString: $customContent,
+            );
+        }
+
         return new Content(
             view: 'shop::emails.orders.shipped',
         );

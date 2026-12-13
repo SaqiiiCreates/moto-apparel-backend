@@ -38,6 +38,18 @@ class CreatedNotification extends Mailable
      */
     public function content(): Content
     {
+        $resolver = app(\App\Services\EmailTemplateResolver::class);
+
+        $customContent = $resolver->resolve('customer_order_confirmation', [
+            'order' => $this->order,
+        ]);
+
+        if ($customContent) {
+            return new Content(
+                htmlString: $customContent,
+            );
+        }
+
         return new Content(
             view: 'shop::emails.orders.created',
         );

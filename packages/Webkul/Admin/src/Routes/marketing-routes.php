@@ -12,6 +12,7 @@ use Webkul\Admin\Http\Controllers\Marketing\SearchSEO\SearchSynonymController;
 use Webkul\Admin\Http\Controllers\Marketing\SearchSEO\SearchTermController;
 use Webkul\Admin\Http\Controllers\Marketing\SearchSEO\SitemapController;
 use Webkul\Admin\Http\Controllers\Marketing\SearchSEO\URLRewriteController;
+use Webkul\Admin\Http\Controllers\Marketing\Communications\EmailTemplateMappingController;
 
 /**
  * Marketing routes.
@@ -90,6 +91,12 @@ Route::prefix('marketing')->group(function () {
             Route::put('edit/{id}', 'update')->name('admin.marketing.communications.email_templates.update');
 
             Route::delete('edit/{id}', 'destroy')->name('admin.marketing.communications.email_templates.delete');
+        });
+        
+        Route::controller(EmailTemplateMappingController::class)->prefix('email-template-mappings')->group(function () {
+            Route::get('', 'index')->name('admin.marketing.communications.email_template_mappings.index');
+
+            Route::post('', 'update')->name('admin.marketing.communications.email_template_mappings.update');
         });
 
         /**

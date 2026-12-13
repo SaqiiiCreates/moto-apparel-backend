@@ -38,6 +38,18 @@ class CanceledNotification extends Mailable
      */
     public function content(): Content
     {
+        $resolver = app(\App\Services\EmailTemplateResolver::class);
+
+        $customContent = $resolver->resolve('admin_order_canceled', [
+            'order' => $this->order,
+        ]);
+
+        if ($customContent) {
+            return new Content(
+                htmlString: $customContent,
+            );
+        }
+
         return new Content(
             view: 'admin::emails.orders.canceled',
         );
