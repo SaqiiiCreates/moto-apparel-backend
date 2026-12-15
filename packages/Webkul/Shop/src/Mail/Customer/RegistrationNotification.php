@@ -35,6 +35,18 @@ class RegistrationNotification extends Mailable
      */
     public function content(): Content
     {
+        $resolver = app(\App\Services\EmailTemplateResolver::class);
+
+        $customContent = $resolver->resolve('customer_registration', [
+            'customer' => $this->customer,
+        ]);
+
+        if ($customContent) {
+            return new Content(
+                htmlString: $customContent,
+            );
+        }
+
         return new Content(
             view: 'shop::emails.customers.registration',
         );
