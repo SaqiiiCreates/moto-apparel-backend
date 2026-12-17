@@ -34,6 +34,10 @@ return [
             'label' => 'Admin Customer Registration',
             'group' => 'Customers',
         ],
+        'customer_newsletter_subscription' => [
+            'label' => 'Newsletter Subscription Confirmation',
+            'group' => 'Customers',
+        ],
         'customer_stock_back' => [
             'label' => 'Back in Stock Notification',
             'group' => 'Inventory',

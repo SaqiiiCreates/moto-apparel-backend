@@ -35,10 +35,32 @@ class SubscriptionNotification extends Mailable
      */
     public function content(): Content
     {
+        $fullName = trim(
+            $this->subscribersList->first_name.' '.
+            $this->subscribersList->last_name
+        );
+
+        $resolver = app(\App\Services\EmailTemplateResolver::class);
+
+        $customContent = $resolver->resolve(
+            'customer_newsletter_subscription',
+            [
+                'subscriber' => $this->subscribersList,
+                'email'      => $this->subscribersList->email,
+                'fullName'   => $fullName,
+            ]
+        );
+
+        if ($customContent) {
+            return new Content(
+                htmlString: $customContent,
+            );
+        }
+
         return new Content(
             view: 'shop::emails.customers.subscribed',
             with: [
-                'fullName' => trim($this->subscribersList->first_name.' '.$this->subscribersList->last_name),
+                'fullName' => $fullName,
             ],
         );
     }
