@@ -1598,9 +1598,51 @@ return [
             [
                 'name'    => 'subscription',
                 'title'   => 'admin::app.configuration.index.customer.settings.newsletter.subscription',
-                'info'    => 'Enable subscription option for users in the footer section.',
+                'info'    => 'Enable the newsletter section on the storefront.',
                 'type'    => 'boolean',
                 'default' => 1,
+            ],
+            [
+                'name'          => 'eyebrow',
+                'title'         => 'Eyebrow Text',
+                'type'          => 'text',
+                'default_value' => 'STAY IN THE LOOP',
+            ],
+            [
+                'name'          => 'heading',
+                'title'         => 'Heading',
+                'type'          => 'text',
+                'default_value' => 'THE NEXT CHAPTER.',
+            ],
+            [
+                'name'          => 'description',
+                'title'         => 'Description',
+                'type'          => 'textarea',
+                'default_value' => 'Collection news. Riding perspectives. First access.',
+            ],
+            [
+                'name'          => 'email_label',
+                'title'         => 'Email Input Label',
+                'type'          => 'text',
+                'default_value' => 'YOUR EMAIL ADDRESS',
+            ],
+            [
+                'name'          => 'email_placeholder',
+                'title'         => 'Email Placeholder',
+                'type'          => 'text',
+                'default_value' => 'Email address',
+            ],
+            [
+                'name'          => 'button_text',
+                'title'         => 'Button Text',
+                'type'          => 'text',
+                'default_value' => 'JOIN THE LIST',
+            ],
+            [
+                'name'          => 'consent_text',
+                'title'         => 'Consent Text',
+                'type'          => 'textarea',
+                'default_value' => 'By submitting, you agree to receive MOTO APPAREL updates.',
             ],
         ],
     ], [

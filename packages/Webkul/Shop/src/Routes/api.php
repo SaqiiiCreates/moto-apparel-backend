@@ -12,6 +12,7 @@ use Webkul\Shop\Http\Controllers\API\ProductController;
 use Webkul\Shop\Http\Controllers\API\ReviewController;
 use Webkul\Shop\Http\Controllers\API\WishlistController;
 use Webkul\Shop\Http\Controllers\API\ProductWaitlistController;
+use Webkul\Shop\Http\Controllers\API\NewsletterController;
 
 Route::group(['prefix' => 'api'], function () {
     Route::controller(CoreController::class)->prefix('core')->group(function () {
@@ -51,6 +52,18 @@ Route::group(['prefix' => 'api'], function () {
     // Waitlist
     Route::post('waitlist', [ProductWaitlistController::class, 'store'])
      ->name('shop.api.waitlist.store');
+
+    // Newsletter
+    Route::controller(NewsletterController::class)
+        ->prefix('v1/newsletter')
+        ->group(function () {
+        Route::get('settings', 'settings')
+            ->name('shop.api.newsletter.settings');
+
+        Route::post('subscribe', 'subscribe')
+            ->middleware('throttle:5,1')
+            ->name('shop.api.newsletter.subscribe');
+    });
 
     Route::controller(CompareController::class)->prefix('compare-items')->group(function () {
         Route::get('', 'index')->name('shop.api.compare.index');
